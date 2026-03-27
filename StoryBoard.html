@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Video Storyboard</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1A1A2E;
+    --blue:   #3D5A80;
+    --mid:    #5A7DB5;
+    --pale:   #EDF2FB;
+    --pale2:  #E8F0FE;
+    --white:  #FFFFFF;
+    --bg:     #F4F6FB;
+    --border: #D0D8EC;
+    --text:   #1A1A2E;
+    --muted:  #6B7A99;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .page-wrapper {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 48px 40px 40px;
+    margin-bottom: 40px;
+  }
+  .cover-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 10px;
+  }
+  .cover-title {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .cover-sub {
+    font-size: 13px;
+    color: #8FA8CC;
+    margin-bottom: 36px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .meta-field {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 4px;
+  }
+  .meta-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 2px 0 4px;
+    outline: none;
+  }
+  .meta-input::placeholder { color: rgba(255,255,255,0.25); }
+
+  /* ── Section header ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 20px;
+  }
+  .section-header h2 {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Scene card ── */
+  .scene-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .scene-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--navy);
+    padding: 10px 18px;
+  }
+  .scene-num {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .scene-badge {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    opacity: 0.7;
+  }
+
+  /* ── Two-column body: sketch | fields ── */
+  .scene-body {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+  }
+
+  /* ── Sketch column ── */
+  .sketch-col {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+  .sketch-label {
+    background: var(--pale2);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sketch-tools {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .tool-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 10px;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: inherit;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tool-btn:hover { background: var(--pale); color: var(--blue); }
+  .tool-btn.active { background: var(--blue); color: white; border-color: var(--blue); }
+
+  .sketch-canvas-wrap {
+    flex: 1;
+    position: relative;
+    background: #FAFAFA;
+    cursor: crosshair;
+    min-height: 200px;
+  }
+  .sketch-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+  }
+  .sketch-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    gap: 8px;
+    opacity: 0.35;
+  }
+  .sketch-placeholder svg { width: 36px; height: 36px; }
+  .sketch-placeholder span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  /* hide placeholder once drawn */
+  .has-drawing .sketch-placeholder { display: none; }
+
+  /* Color swatches */
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-top: 1px solid var(--border);
+    background: #F8F9FC;
+  }
+  .color-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+    transition: transform 0.1s;
+  }
+  .color-dot:hover { transform: scale(1.2); }
+  .color-dot.selected { border-color: var(--navy); }
+  .size-slider {
+    margin-left: auto;
+    width: 70px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+  .size-label {
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── Fields column ── */
+  .fields-col {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+  }
+
+  .field-label {
+    background: var(--pale);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    display: flex;
+    align-items: flex-start;
+  }
+  .field-label.alt  { background: var(--pale2); }
+  .field-label.note { background: #F5F5F8; color: var(--muted); }
+
+  .field-value {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    min-height: 44px;
+  }
+  .field-value.tall { min-height: 90px; }
+  .field-value.note { background: #FAFAFA; min-height: 52px; }
+  .field-value:last-child { border-bottom: none; }
+  .field-label:last-of-type { border-bottom: none; }
+
+  .field-value textarea {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    padding: 0;
+    line-height: 1.5;
+  }
+  .field-value textarea::placeholder { color: #C5CCD8; font-style: italic; }
+
+  /* ── Add scene button ── */
+  .add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 18px;
+    background: var(--white);
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .add-btn:hover {
+    background: var(--pale);
+    border-color: var(--blue);
+    color: var(--navy);
+  }
+  .add-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    transition: background 0.15s;
+  }
+  .add-btn:hover .add-icon { background: var(--navy); }
+
+  /* ── Count bar ── */
+  .count-bar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 100;
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: white; font-size: 11px; }
+    .page-wrapper { max-width: 100%; padding: 0; }
+    .cover { border-radius: 0; margin-bottom: 0; page-break-after: always; }
+    .scene-card { border-radius: 4px; border-color: #CCCCCC; margin-bottom: 14px; }
+    .sketch-tools, .tool-btn, .color-row, .count-bar, .add-btn { display: none !important; }
+    .sketch-canvas-wrap { min-height: 180px; }
+    .sketch-label { justify-content: flex-start; }
+    @page { size: A4; margin: 14mm 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div class="cover">
+    <div class="cover-label">Template Professionale</div>
+    <div class="cover-title">Music Video<br>Storyboard</div>
+    <div class="cover-sub">100 scene &nbsp;·&nbsp; Con riquadro sketch disegnabile</div>
+    <div class="cover-meta">
+      <div class="meta-field">
+        <div class="meta-label">Titolo Brano</div>
+        <input class="meta-input" type="text" placeholder="Inserisci il titolo…">
+      </div>
+      <div class="meta-field">
+        <div class="meta-label">Artista / Band</div>
+        <input class="meta-input" type="text" placeholder="Inserisci l'artista…">
+      </div>
+      <div class="meta-field">
+        <div class="meta-label">Regista</div>
+        <input class="meta-input" type="text" placeholder="Nome del regista…">
+      </div>
+      <div class="meta-field">
+        <div class="meta-label">Data</div>
+        <input class="meta-input" type="text" placeholder="gg/mm/aaaa">
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Scene</h2></div>
+  <div id="scenes-container"></div>
+
+  <!-- Add scene button -->
+  <button class="add-btn" onclick="addScene()">
+    <span class="add-icon">+</span>
+    Aggiungi Scena
+  </button>
+
+</div>
+
+<div class="count-bar">
+  <span id="bar-count">1 Scena</span>
+  &nbsp;·&nbsp; Storyboard
+  &nbsp;&nbsp;
+  <button onclick="window.print()" style="background:#3D5A80;border:none;color:white;padding:6px 14px;border-radius:12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:0.5px;">🖨 Stampa</button>
+</div>
+
+<script>
+const COLORS = ['#1A1A2E','#3D5A80','#E76F51','#2A9D8F','#E9C46A','#F4A261','#264653','#6B7A99'];
+
+function makeScene(i) {
+  const card = document.createElement('div');
+  card.className = 'scene-card';
+  const padded = String(i).padStart(3, '0');
+
+  card.innerHTML = `
+    <div class="scene-head">
+      <span class="scene-num">Scena &nbsp; ${padded}</span>
+      <span class="scene-badge">Music Video Storyboard</span>
+    </div>
+    <div class="scene-body">
+
+      <!-- LEFT: sketch -->
+      <div class="sketch-col">
+        <div class="sketch-label">
+          <span>Sketch</span>
+          <div class="sketch-tools">
+            <button class="tool-btn active" data-mode="draw">✏ Disegna</button>
+            <button class="tool-btn" data-mode="erase">⌫ Cancella</button>
+            <button class="tool-btn clear-btn">✕ Reset</button>
+          </div>
+        </div>
+        <div class="sketch-canvas-wrap">
+          <canvas></canvas>
+          <div class="sketch-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#888" stroke-width="2">
+              <rect x="4" y="4" width="40" height="40" rx="3"/>
+              <polyline points="4,34 14,22 22,30 30,18 44,34"/>
+              <circle cx="34" cy="14" r="4"/>
+            </svg>
+            <span>Disegna qui l'inquadratura</span>
+          </div>
+        </div>
+        <div class="color-row">
+          ${COLORS.map((c,idx) => `<div class="color-dot${idx===0?' selected':''}" style="background:${c}" data-color="${c}"></div>`).join('')}
+          <span class="size-label" style="margin-left:8px">Spessore</span>
+          <input type="range" class="size-slider" min="1" max="18" value="2">
+        </div>
+      </div>
+
+      <!-- RIGHT: fields -->
+      <div class="fields-col">
+        <div class="field-label">Inquadratura</div>
+        <div class="field-value">
+          <textarea rows="2" placeholder="es. Close-up, Wide shot, POV…"></textarea>
+        </div>
+        <div class="field-label alt">Durata</div>
+        <div class="field-value">
+          <textarea rows="1" placeholder="es. 3 sec / 00:00:03…"></textarea>
+        </div>
+        <div class="field-label">Descrizione /<br>Azione</div>
+        <div class="field-value tall">
+          <textarea rows="4" placeholder="Descrivi l'azione, movimenti di camera, soggetti…"></textarea>
+        </div>
+        <div class="field-label note">Note</div>
+        <div class="field-value note">
+          <textarea rows="2" placeholder="Note opzionali…"></textarea>
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  // ── Canvas drawing logic ──
+  const wrap   = card.querySelector('.sketch-canvas-wrap');
+  const canvas = card.querySelector('canvas');
+  const ctx    = canvas.getContext('2d');
+  let drawing  = false;
+  let mode     = 'draw';
+  let color    = COLORS[0];
+  let lineW    = 2;
+  let lastX, lastY;
+
+  function resize() {
+    const rect = wrap.getBoundingClientRect();
+    const w = rect.width  || 300;
+    const h = rect.height || 200;
+    // Save & restore
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    canvas.width  = w * window.devicePixelRatio;
+    canvas.height = h * window.devicePixelRatio;
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    ctx.putImageData(img, 0, 0);
+  }
+
+  // Defer until layout is ready
+  requestAnimationFrame(() => { resize(); });
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src  = e.touches ? e.touches[0] : e;
+    return [src.clientX - rect.left, src.clientY - rect.top];
+  }
+
+  function startDraw(e) {
+    e.preventDefault();
+    drawing = true;
+    [lastX, lastY] = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+  }
+
+  function doDraw(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const [x, y] = getPos(e);
+    ctx.lineWidth   = mode === 'erase' ? lineW * 6 : lineW;
+    ctx.lineCap     = 'round';
+    ctx.lineJoin    = 'round';
+    ctx.strokeStyle = mode === 'erase' ? '#FAFAFA' : color;
+    ctx.globalCompositeOperation = mode === 'erase' ? 'destination-out' : 'source-over';
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    [lastX, lastY] = [x, y];
+    wrap.classList.add('has-drawing');
+  }
+
+  function stopDraw() { drawing = false; ctx.globalCompositeOperation = 'source-over'; }
+
+  canvas.addEventListener('mousedown',  startDraw);
+  canvas.addEventListener('mousemove',  doDraw);
+  canvas.addEventListener('mouseup',    stopDraw);
+  canvas.addEventListener('mouseleave', stopDraw);
+  canvas.addEventListener('touchstart', startDraw, { passive: false });
+  canvas.addEventListener('touchmove',  doDraw,    { passive: false });
+  canvas.addEventListener('touchend',   stopDraw);
+
+  // Tool buttons
+  card.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      card.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+  card.querySelector('.clear-btn').addEventListener('click', () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    wrap.classList.remove('has-drawing');
+  });
+
+  // Color dots
+  card.querySelectorAll('.color-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      color = dot.dataset.color;
+      card.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+      dot.classList.add('selected');
+      // Auto-switch to draw mode when picking color
+      mode = 'draw';
+      card.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+      card.querySelector('[data-mode="draw"]').classList.add('active');
+    });
+  });
+
+  // Size slider
+  card.querySelector('.size-slider').addEventListener('input', e => { lineW = +e.target.value; });
+
+  // Resize canvas when wrap resizes
+  const ro = new ResizeObserver(() => resize());
+  ro.observe(wrap);
+
+  return card;
+}
+
+const container = document.getElementById('scenes-container');
+let sceneCount = 0;
+
+function addScene() {
+  sceneCount++;
+  container.appendChild(makeScene(sceneCount));
+  updateBar();
+  container.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateBar() {
+  document.getElementById('bar-count').textContent =
+    sceneCount === 1 ? '1 Scena' : `${sceneCount} Scene`;
+}
+
+// Start with 1 scene
+addScene();
+</script>
+
+</body>
+</html>
